@@ -1,5 +1,20 @@
 # Translating NodeMT4 docs
 
+## Current translation coverage
+
+The documentation home page has substantive translations in Spanish (`es`),
+Japanese (`ja`) and Brazilian Portuguese (`pt-BR`). They preserve the product
+overview, session explanation, SDK-layer links and setup/playground/copier paths.
+Other pages currently use the clearly labelled English fallback. Do not describe
+the whole SDK reference as translated. The Portuguese website uses `lang=pt`;
+the documentation locale is `pt-BR`.
+
+When the English product overview changes, review all three translated home
+pages together. Preserve SDK identifiers, authentication details and preview
+limitations. Full builds must retain reciprocal language links and individual
+canonicals for these translations, while untranslated references keep the
+English canonical.
+
 > The docs are internationalised with **[mkdocs-static-i18n](https://github.com/ultrabug/mkdocs-static-i18n)** (suffix structure). English is the source; **27 target languages** are configured. This page is the skeleton for translators.
 
 ---
