@@ -6,9 +6,9 @@
 
 ## How it works (the mechanism)
 
-* **Language switcher** — the globe menu in the header lists every configured language; it's generated automatically from the plugin config in `mkdocs.yml`.
+* **Language switcher** — the globe menu lists the translations available for the current page; configuration alone does not create a translation.
 * **Fallback** — a page with no translation falls back to **English**, so every language already works end-to-end. You translate pages one at a time; nothing breaks in the meantime.
-* **URLs** — English is at the root (`/NodeMT4/…`), each language under its locale (`/NodeMT4/zh/…`, `/NodeMT4/ja/…`, …).
+* **URLs** — English is at the root (`/NodeMT4/…`), locale URLs remain available (`/NodeMT4/zh/…`, `/NodeMT4/ja/…`, …), with an English notice and canonical when untranslated.
 
 > You **don't** pre-create blank files for every page — that would hide the English fallback behind empty pages. Create a translation file only when you actually translate that page.
 
@@ -85,3 +85,26 @@ To add or remove a language, edit the `plugins → i18n → languages` list in `
 pip install -r requirements-docs.txt   # mkdocs-material + mkdocs-static-i18n
 python -m mkdocs serve                 # live preview with the language switcher
 ```
+
+
+## Search indexing and English fallback
+
+Configured locales are translation targets, not a claim that the documentation
+has already been translated. An English fallback page remains available at its
+existing locale URL, with an English notice and a canonical link to its English
+original. The article declares the language of its source content, independently
+of the navigation language. The language switcher and HTML/sitemap alternate
+links list only translations that exist for that page. Fallback duplicates are
+omitted from the sitemap; no documentation URL is deleted or blocked in robots.txt.
+
+Adding a real `page.<locale>.md` translation automatically gives that page its own
+canonical URL and includes it in the reciprocal language links and sitemap. Do
+not add empty or English-copy files just to enable a language entry. Translate
+and review the content first.
+
+`hooks/docs_locales.py` and the sitemap template use the source locale exposed by
+mkdocs-static-i18n 1.3.1. Run `python scripts/test_docs_locales.py` and
+`python -m mkdocs build` when changing the plugin or templates. The fixture checks
+real Spanish/Arabic translations, English fallback, article direction, reciprocal
+absolute alternate links and the plain/gzipped sitemap. CI builds a preview
+artifact without deploying GitHub Pages from this branch.
