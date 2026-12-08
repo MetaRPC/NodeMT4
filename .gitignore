@@ -7,3 +7,6 @@ site/
 .cache/
 REBUILD_PLAN.md
 mkdocs.en.yml
+
+# MkDocs hook bytecode
+__pycache__/
