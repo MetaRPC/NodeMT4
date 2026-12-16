@@ -32,6 +32,8 @@ The package is installed from this repository (it is not published to the npm re
 
 ## 🏃 How to Run Examples
 
+**Checking an order dashboard?** In the [offline Node-RED flow in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/node-red), compare the MT4 and MT5 sample replies. MT4 returns two order records in one list. The MT5 sample separates positions from pending orders. These are REST fixtures and require no SDK credentials.
+
 Clone the repository and run the quickstart example out-of-the-box:
 
 ```bash
